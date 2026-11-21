@@ -8,8 +8,8 @@ export const useGetAllBanners = () => {
   return useQuery({
     queryKey: ["banner"],
     queryFn: () => bannerService.getAll(),
-    // staleTime: 60 * 1000,
-    // refetchOnMount: true,
+    staleTime: 60 * 1000,
+    refetchOnMount: true,
   });
 };
 
