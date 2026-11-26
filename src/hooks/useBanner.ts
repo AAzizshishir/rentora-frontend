@@ -1,17 +1,20 @@
+import { bannerQueries } from "@/queries/banner.queries";
 import { bannerService } from "@/services/banner.service";
 import { BannerInput, CreateBannerInput } from "@/types/banner.type";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { toast } from "sonner";
 
-export const useGetAllBanners = () => {
-  return useQuery({
-    queryKey: ["banner"],
-    queryFn: () => bannerService.getAll(),
-    staleTime: 60 * 1000,
-    refetchOnMount: true,
-  });
-};
+// export const useGetAllBanners = () => {
+//   return useQuery({
+//     queryKey: ["banner"],
+//     queryFn: () => bannerService.getAll(),
+//     staleTime: 60 * 1000,
+//     refetchOnMount: true,
+//   });
+// };
+
+export const useGetAllBanners = () => useQuery(bannerQueries.all());
 
 export const useGetBanner = (bannerId: string) => {
   return useQuery({

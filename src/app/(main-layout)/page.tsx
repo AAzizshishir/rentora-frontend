@@ -3,6 +3,7 @@ import Banner from "@/components/layout/Banner";
 import HowItWorks from "@/components/layout/how-it-works";
 import KeyFeatures from "@/components/layout/key-features";
 import TopProperty from "@/components/layout/top-property";
+import { bannerQueries } from "@/queries/banner.queries";
 import { bannerService } from "@/services/banner.service";
 import {
   dehydrate,
@@ -13,10 +14,7 @@ import {
 export default async function Home() {
   const queryClient = new QueryClient();
 
-  await queryClient.prefetchQuery({
-    queryKey: ["banner"],
-    queryFn: () => bannerService.getAll(),
-  });
+  await Promise.all([queryClient.prefetchQuery(bannerQueries.all())]);
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
